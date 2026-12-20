@@ -1,9 +1,9 @@
 import numpy as np
-
+import statistic
 import pandas as pd
 import factors
 import matplotlib.pyplot as plt
-#输入股票时间序列的因子，未来收益率（或者策略），得到收益率序列
+#输入股票时间序列的因子，未来收益率（或者策略），得到收益率序列,以股票平均分配作为benchmark,且索引为date
 def test(factor, future, n=5, negative=True):
     factor=factor.copy()
     if not negative:
@@ -11,7 +11,7 @@ def test(factor, future, n=5, negative=True):
     df=pd.merge(factor,future,on=['date','stock'],how='inner')
     benchmark=df.groupby('date')['future'].mean()
     returns=df.groupby('date').apply(lambda x:x.nsmallest(n,factor.columns[-1])[future.columns[-1]].mean())
-    return pd.DataFrame({'strategy':returns,'benchmark':benchmark})
+    return pd.DataFrame({factor.columns[-1]:returns,'benchmark':benchmark})
 #技术指标,输入行为收益率的列表
 class evaluate:
     def __init__(self,returns,annualdays=242,rf=0):
@@ -29,6 +29,7 @@ class evaluate:
        return (self.annual_return()-self.rf)/self.annual_volatility()
     def geo_annual_return(self):
        return ((1+self.returns).prod())**(self.annualdays/self.T)-1
+
     
     
 
@@ -44,15 +45,31 @@ if __name__ == '__main__':
  dfs=pd.concat(dfs,axis=0,ignore_index=True)
  factorgroup=[factors.moment(dfs,1),factors.volatility(dfs,30),factors.volumemoment(dfs,4),factors.turnover(dfs,5),factors.pv(dfs,30),factors.er(dfs,10)]
  future=factors.future(dfs)
- df=pd.DataFrame(index=['annual_return','win_rate','annual_volatility','sharpe','geo_annual_return'])
- for i in factorgroup:
-    ans=test(i,factors.future(dfs))
-    res=evaluate(ans['strategy'])
-    df[i.columns[-1]]=[res.annual_return(),res.win_rate(),res.annual_volatility(),res.sharpe(),res.geo_annual_return()]
-plt.figure()
-plt.axis('off')
-table=plt.table(cellText=df.round(4).values,rowLabels=df.index,colLabels=df.columns,bbox=[0,0,1,0.5])
-plt.title('factor performance')
-table.auto_set_font_size(False)
-table.set_fontsize(5)
-plt.show()
+# df=pd.DataFrame(index=['annual_return','win_rate','annual_volatility','sharpe','geo_annual_return'])
+ #for i in factorgroup:
+  #  ans=test(i,factors.future(dfs))
+   # res=evaluate(ans['strategy'])
+    #df[i.columns[-1]]=[res.annual_return(),res.win_rate(),res.annual_volatility(),res.sharpe(),res.geo_annual_return()]
+#plt.figure()
+#plt.axis('off')
+#table=plt.table(cellText=df.round(4).values,rowLabels=df.index,colLabels=df.columns,bbox=[0,0,1,0.5])
+#plt.title('factor performance')
+#table.auto_set_font_size(False)
+#table.set_fontsize(5)
+#plt.show()
+#绘制perfoman.png的代码
+#for i in factorgroup:
+#   ans=test(i,factors.future(dfs))
+#   ans=(1+ans).cumprod()-1
+#   ans.plot()
+#   plt.show()
+#绘制returncurve的代码
+#测试加权平均的因子：
+ans=test(statistic.combine(factorgroup[:2]+factorgroup[3:]),future)
+res=evaluate(ans.iloc[:,0])
+df=pd.DataFrame(index=['annual_return','win_rate','annual_volatility','sharpe','geo_annual_return'])
+df['average']=[res.annual_return(),res.win_rate(),res.annual_volatility(),res.sharpe(),res.geo_annual_return()]
+print(df)
+#ans=(1+ans).cumprod()-1
+#ans.plot()
+#plt.show()
