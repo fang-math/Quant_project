@@ -90,12 +90,16 @@ if __name__=='__main__':
  #sns.heatmap(m,annot=True,fmt='.3f',cmap='Blues')
  #plt.title('Mean Absolute Rank Correlation')
  #plt.show()
- factor5=factorgroup[:2]+factorgroup[3:]
- average=combine(factor5)
- ic=rankic(average,future).dropna()
+ #factor5=factorgroup[:2]+factorgroup[3:]
+ #average=combine(factor5)
+ #ic=rankic(average,future).dropna()
 
- print('Mean IC:',ic.mean())
- print('IC Std:',ic.std())
- print('ICIR:',ic.mean()/ic.std())
- print('t:',ic.mean()/ic.std()*np.sqrt(len(ic)))
- print('Negative Rate:',(ic<0).mean())
+ #print('Mean IC:',ic.mean())
+ #print('IC Std:',ic.std())
+ #print('ICIR:',ic.mean()/ic.std())
+ #print('t:',ic.mean()/ic.std()*np.sqrt(len(ic)))
+ #print('Negative Rate:',(ic<0).mean())
+ #构造ic矩阵
+ 
+
+    
