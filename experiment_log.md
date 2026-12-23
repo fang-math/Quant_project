@@ -13,7 +13,9 @@ n日收益率波动： $V_i(n)=std(r_{i},r_{i-1}……r_{i-n+1})$
 
 n日成交量异常： $Vol_i(n)=\frac{v_i}{mean(v_j )_{i-n+1}^i}$
 
-n日成交量动量： $MV_i(n)=\frac{mean(v_j)_{i-n+1}^{i}}{mean(v_j)^i_{i+1-2n}}$
+n日成交量动量：
+
+$$MV_i(n)=\frac{mean(v_j)_{i-n+1}^{i}}{mean(v_j)^i_{i+1-2n}}$$
 
 n日平均收盘价位置： $C_i(n)=mean(\frac{c_j-l_j}{h_j-l_j})_{i-n+1}^i$
 
